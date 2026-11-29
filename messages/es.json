@@ -170,8 +170,8 @@
         "a": "No. Debe ser tuyo o debes tener permiso por escrito para probarlo, y la plataforma te pide confirmarlo antes de probar cualquier chatbot."
       },
       {
-        "q": "¿Cuánto cuesta?",
-        "a": "Estamos en acceso anticipado. La demo es gratis y no necesita cuenta. Para probar tu propio chatbot, crea una cuenta de empresa: revisamos cada una a mano y te contactaremos para acordar las condiciones."
+        "q": "¿Puedo ver cómo está hecho?",
+        "a": "Sí. La plataforma, este sitio y el chatbot de ejemplo son públicos en GitHub, con la documentación técnica, las pruebas y el modelo de seguridad."
       }
     ]
   },

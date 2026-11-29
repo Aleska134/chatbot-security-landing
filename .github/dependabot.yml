@@ -1,6 +1,5 @@
-# Dependabot abre pull requests cuando sale una versión con arreglos de
-# seguridad o una actualización de las dependencias. CI las prueba antes de
-# fusionarlas. Una vez por semana, agrupadas, para no llenar la bandeja.
+# Dependabot opens pull requests for security fixes and dependency updates.
+# CI tests them before merging. Weekly and grouped, to keep the inbox quiet.
 version: 2
 updates:
   - package-ecosystem: npm

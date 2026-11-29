@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 import type { Theme } from "./theme";
 
-// El tema "de verdad" es el atributo data-theme de <html>. Este hook lo lee y
-// avisa cuando cambia, para el botón de tema.
+// The real theme is the data-theme attribute on <html>. This hook reads it and
+// reports changes, for the theme button.
 
 function readTheme(): Theme {
   return document.documentElement.dataset.theme === "night" ? "night" : "day";
@@ -23,7 +23,7 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, readTheme, () => "day" as Theme);
 }
 
-/** true si el visitante pidió menos movimiento en su sistema. */
+/** True if the visitor asked their system for reduced motion. */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(
     (onChange) => {

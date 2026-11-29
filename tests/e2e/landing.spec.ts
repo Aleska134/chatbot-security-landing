@@ -8,13 +8,25 @@ test("the root sends visitors to a language", async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/);
 });
 
-test("Spanish browsers land on the Spanish page", async ({ browser }) => {
+test("English comes first, even for Spanish browsers", async ({ browser }) => {
   const context = await browser.newContext({ locale: "es-MX" });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page).toHaveURL(/\/es$/);
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.goto("/es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await context.close();
+});
+
+test("the site never mentions prices or plans", async ({ page }) => {
+  for (const path of ["/en", "/es", "/en/privacy", "/es/privacy"]) {
+    await page.goto(path);
+    const text = (await page.locator("body").innerText()).toLowerCase();
+    for (const word of ["price", "pricing", "precio", "early access", "acceso anticipado", "subscription", "suscripción", "free trial"]) {
+      expect(text, `${path} mentions "${word}"`).not.toContain(word);
+    }
+  }
 });
 
 test("the main call to action opens the live demo", async ({ page }) => {

@@ -40,7 +40,6 @@ npm run dev      # http://localhost:3000
 ## Deploy
 
 Vercel, with the defaults for Next.js. Set `NEXT_PUBLIC_SITE_URL` to the final
-address once there is a domain. Note that Vercel's free Hobby plan is for
-non-commercial use: move to Pro before selling.
+address once there is a domain.
 
 Built by [Aleska P. Braschi](https://github.com/Aleska134).

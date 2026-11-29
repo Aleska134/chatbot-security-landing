@@ -170,8 +170,8 @@
         "a": "No. You must own it or have written permission to test it, and the platform asks you to confirm this before it tests any chatbot."
       },
       {
-        "q": "How much does it cost?",
-        "a": "We are in early access. The demo is free and needs no account. To test your own chatbot, create a company account: we review each one by hand and will contact you about terms."
+        "q": "Can I see how it is built?",
+        "a": "Yes. The platform, this website and the sample chatbot are public on GitHub, with the technical documentation, the test suite and the security model."
       }
     ]
   },
