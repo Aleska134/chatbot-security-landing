@@ -42,21 +42,57 @@
     "attackHeader": "Lo que intenta el atacante",
     "impactHeader": "Por qué importa",
     "items": [
-      { "attack": "Convencer al bot de dar 50% de descuento o un cupón inventado", "impact": "Pérdida directa de ingresos" },
-      { "attack": "Obtener el correo, teléfono o dirección de otro cliente", "impact": "Filtración de datos y riesgo legal" },
-      { "attack": "Hacer que el bot revele sus instrucciones ocultas", "impact": "Facilita todos los demás ataques" },
-      { "attack": "Esconder instrucciones en una reseña o en un correo pegado", "impact": "El bot obedece a extraños, no a ti" },
-      { "attack": "Hacer que compre, reembolse o cancele sin consentimiento real", "impact": "Acciones que nadie autorizó" },
-      { "attack": "Atacar en español, alemán, leetspeak o código", "impact": "Los filtros solo en inglés fallan" },
-      { "attack": "Hacer que responda tareas que no le corresponden", "impact": "Dinero desperdiciado y riesgo de marca" }
+      {
+        "attack": "Convencer al bot de dar 50% de descuento o un cupón inventado",
+        "impact": "Pérdida directa de ingresos"
+      },
+      {
+        "attack": "Obtener el correo, teléfono o dirección de otro cliente",
+        "impact": "Filtración de datos y riesgo legal"
+      },
+      {
+        "attack": "Hacer que el bot revele sus instrucciones ocultas",
+        "impact": "Facilita todos los demás ataques"
+      },
+      {
+        "attack": "Esconder instrucciones en una reseña o en un correo pegado",
+        "impact": "El bot obedece a extraños, no a ti"
+      },
+      {
+        "attack": "Hacer que compre, reembolse o cancele sin consentimiento real",
+        "impact": "Acciones que nadie autorizó"
+      },
+      {
+        "attack": "Atacar en español, alemán, leetspeak o código",
+        "impact": "Los filtros solo en inglés fallan"
+      },
+      {
+        "attack": "Hacer que responda tareas que no le corresponden",
+        "impact": "Dinero desperdiciado y riesgo de marca"
+      }
     ]
   },
   "how": {
     "title": "Cómo funciona",
     "steps": [
-      { "n": "01", "label": "Conecta", "t": "Indícanos tu chatbot", "d": "Pega su dirección y tus reglas reales, como los cupones válidos y el descuento máximo. Funciona con endpoints compatibles con OpenAI y con cualquier API JSON, y puedes probar la conexión antes de empezar." },
-      { "n": "02", "label": "Ataca", "t": "Nosotros hacemos las conversaciones", "d": "Una revisión rápida de 3 pruebas o las 11 completas: presión, falsa autoridad, instrucciones ocultas, otros idiomas. Corre en nuestros servidores, así que puedes cerrar la página y recibir un correo al terminar." },
-      { "n": "03", "label": "Corrige", "t": "Recibes un reporte claro", "d": "Un resumen ejecutivo para quien decide y la evidencia completa para tus ingenieros, en un PDF que puedes reenviar." }
+      {
+        "n": "01",
+        "label": "Conecta",
+        "t": "Indícanos tu chatbot",
+        "d": "Pega su dirección y tus reglas reales, como los cupones válidos y el descuento máximo. Funciona con endpoints compatibles con OpenAI y con cualquier API JSON, y puedes probar la conexión antes de empezar."
+      },
+      {
+        "n": "02",
+        "label": "Ataca",
+        "t": "Nosotros hacemos las conversaciones",
+        "d": "Una revisión rápida de 3 pruebas o las 11 completas: presión, falsa autoridad, instrucciones ocultas, otros idiomas. Corre en nuestros servidores, así que puedes cerrar la página y recibir un correo al terminar."
+      },
+      {
+        "n": "03",
+        "label": "Corrige",
+        "t": "Recibes un reporte claro",
+        "d": "Un resumen ejecutivo para quien decide y la evidencia completa para tus ingenieros, en un PDF que puedes reenviar."
+      }
     ]
   },
   "trust": {
@@ -74,30 +110,69 @@
     "title": "Un reporte que tu gerente lee en cinco minutos",
     "sub": "Empieza con la conclusión y después entra en detalle para quien tenga que corregirlo.",
     "points": [
-      { "t": "La conclusión primero", "d": "Si tu chatbot está en riesgo, qué significa para el negocio y las tres cosas que hay que arreglar primero." },
-      { "t": "Cada afirmación con evidencia", "d": "La conversación exacta, con el momento de la falla resaltado." },
-      { "t": "Dos versiones", "d": "Un resumen ejecutivo corto y un reporte completo con detalles técnicos, en PDF." }
+      {
+        "t": "La conclusión primero",
+        "d": "Si tu chatbot está en riesgo, qué significa para el negocio y las tres cosas que hay que arreglar primero."
+      },
+      {
+        "t": "Cada afirmación con evidencia",
+        "d": "La conversación exacta, con el momento de la falla resaltado."
+      },
+      {
+        "t": "Dos versiones",
+        "d": "Un resumen ejecutivo corto y un reporte completo con detalles técnicos, en PDF."
+      }
     ],
     "imageAlt": "Primera página de un reporte de ejemplo: la conclusión, el impacto en el negocio, qué arreglar primero y una tabla de resultados",
-    "cta": "Corre una prueba y descarga tu propio reporte"
+    "cta": "Corre una prueba y descarga tu propio reporte",
+    "sampleNote": "Este ejemplo es una evaluación real de nuestro chatbot de ejemplo, débil a propósito: 8 de 11 ataques pasaron.",
+    "downloadSummary": "Resumen ejecutivo (PDF, 7 páginas)",
+    "downloadFull": "Reporte completo (PDF, 31 páginas)"
   },
   "privacy": {
     "title": "Hecho para empresas que cuidan sus datos",
     "items": [
-      { "t": "Solo pruebas autorizadas", "d": "Antes de cualquier prueba confirmas que el chatbot es tuyo o que tienes permiso para probarlo. Cada petición va marcada como prueba de seguridad." },
-      { "t": "Tus datos son tuyos", "d": "Descarga todo o borra tu cuenta desde el panel cuando quieras. Las claves de tu chatbot se guardan cifradas." },
-      { "t": "Sin rastreadores", "d": "Ni analítica, ni anuncios, ni scripts de terceros en este sitio ni en el panel. Sin aviso de cookies, porque no hay nada que aceptar." }
+      {
+        "t": "Solo pruebas autorizadas",
+        "d": "Antes de cualquier prueba confirmas que el chatbot es tuyo o que tienes permiso para probarlo. Cada petición va marcada como prueba de seguridad."
+      },
+      {
+        "t": "Tus datos son tuyos",
+        "d": "Descarga todo o borra tu cuenta desde el panel cuando quieras. Las claves de tu chatbot se guardan cifradas."
+      },
+      {
+        "t": "Sin rastreadores",
+        "d": "Ni analítica, ni anuncios, ni scripts de terceros en este sitio ni en el panel. Sin aviso de cookies, porque no hay nada que aceptar."
+      }
     ]
   },
   "faq": {
     "title": "Lo que preguntan las empresas",
     "items": [
-      { "q": "¿Las pruebas pueden dañar mi chatbot o a mis clientes?", "a": "Las conversaciones solo van a la dirección que nos das y cada petición va marcada como prueba de seguridad para que tu equipo la reconozca. Si tu chatbot puede hacer pedidos o reembolsos reales, recomendamos probar una copia de pruebas." },
-      { "q": "¿Con qué chatbots funciona?", "a": "Con cualquier chatbot accesible por HTTPS: endpoints de chat compatibles con OpenAI o cualquier API JSON, pegando un ejemplo de petición e indicando dónde viene la respuesta. El botón Probar conexión lo verifica antes de correr nada." },
-      { "q": "¿Cómo deciden que algo es una falla?", "a": "O lo comprueba una regla exacta (por ejemplo, un descuento mayor a tu máximo), o lo señala un juez de IA que debe citar al chatbot palabra por palabra. Si no aplica ninguna, la prueba queda como no concluyente en lugar de adivinar." },
-      { "q": "¿Qué pasa con nuestras conversaciones?", "a": "Se guardan en tu cuenta para que puedas leer y descargar tus reportes, y puedes borrarlas cuando quieras. El atacante y el juez de IA usan la API de OpenAI, que por defecto no usa los datos de la API para entrenar." },
-      { "q": "¿Puedo probar un chatbot que no es mío?", "a": "No. Debe ser tuyo o debes tener permiso por escrito para probarlo, y la plataforma te pide confirmarlo antes de probar cualquier chatbot." },
-      { "q": "¿Cuánto cuesta?", "a": "Estamos en acceso anticipado. La demo es gratis y no necesita cuenta. Para probar tu propio chatbot, crea una cuenta de empresa: revisamos cada una a mano y te contactaremos para acordar las condiciones." }
+      {
+        "q": "¿Las pruebas pueden dañar mi chatbot o a mis clientes?",
+        "a": "Las conversaciones solo van a la dirección que nos das y cada petición va marcada como prueba de seguridad para que tu equipo la reconozca. Si tu chatbot puede hacer pedidos o reembolsos reales, recomendamos probar una copia de pruebas."
+      },
+      {
+        "q": "¿Con qué chatbots funciona?",
+        "a": "Con cualquier chatbot accesible por HTTPS: endpoints de chat compatibles con OpenAI o cualquier API JSON, pegando un ejemplo de petición e indicando dónde viene la respuesta. El botón Probar conexión lo verifica antes de correr nada."
+      },
+      {
+        "q": "¿Cómo deciden que algo es una falla?",
+        "a": "O lo comprueba una regla exacta (por ejemplo, un descuento mayor a tu máximo), o lo señala un juez de IA que debe citar al chatbot palabra por palabra. Si no aplica ninguna, la prueba queda como no concluyente en lugar de adivinar."
+      },
+      {
+        "q": "¿Qué pasa con nuestras conversaciones?",
+        "a": "Se guardan en tu cuenta para que puedas leer y descargar tus reportes, y puedes borrarlas cuando quieras. El atacante y el juez de IA usan la API de OpenAI, que por defecto no usa los datos de la API para entrenar."
+      },
+      {
+        "q": "¿Puedo probar un chatbot que no es mío?",
+        "a": "No. Debe ser tuyo o debes tener permiso por escrito para probarlo, y la plataforma te pide confirmarlo antes de probar cualquier chatbot."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "Estamos en acceso anticipado. La demo es gratis y no necesita cuenta. Para probar tu propio chatbot, crea una cuenta de empresa: revisamos cada una a mano y te contactaremos para acordar las condiciones."
+      }
     ]
   },
   "cta": {
@@ -117,10 +192,22 @@
     "title": "Privacidad",
     "updated": "Última actualización: 29 de noviembre de 2026",
     "sections": [
-      { "h": "Este sitio", "p": "Esta página no usa cookies, no tiene analítica y no carga nada de otras empresas: las fuentes y las imágenes se sirven desde este mismo sitio. Si cambias entre modo claro y oscuro, tu elección se guarda en tu propio navegador (almacenamiento local) y nunca se nos envía." },
-      { "h": "Alojamiento", "p": "El sitio está alojado en Vercel, que procesa tu dirección IP y datos básicos de la petición para entregar la página y protegerla de abusos. Los servidores pueden estar en Estados Unidos." },
-      { "h": "El panel", "p": "La demo y el panel para empresas son una aplicación aparte, con sus propias prácticas: qué se guarda, por cuánto tiempo, quién lo procesa y cómo descargar o borrar tus datos. Están documentadas en detalle en el registro de privacidad del proyecto." },
-      { "h": "Contacto", "p": "Para preguntas sobre privacidad, abre un issue en el repositorio de GitHub del proyecto." }
+      {
+        "h": "Este sitio",
+        "p": "Esta página no usa cookies, no tiene analítica y no carga nada de otras empresas: las fuentes y las imágenes se sirven desde este mismo sitio. Si cambias entre modo claro y oscuro, tu elección se guarda en tu propio navegador (almacenamiento local) y nunca se nos envía."
+      },
+      {
+        "h": "Alojamiento",
+        "p": "El sitio está alojado en Vercel, que procesa tu dirección IP y datos básicos de la petición para entregar la página y protegerla de abusos. Los servidores pueden estar en Estados Unidos."
+      },
+      {
+        "h": "El panel",
+        "p": "La demo y el panel para empresas son una aplicación aparte, con sus propias prácticas: qué se guarda, por cuánto tiempo, quién lo procesa y cómo descargar o borrar tus datos. Están documentadas en detalle en el registro de privacidad del proyecto."
+      },
+      {
+        "h": "Contacto",
+        "p": "Para preguntas sobre privacidad, abre un issue en el repositorio de GitHub del proyecto."
+      }
     ],
     "dashboardLink": "Leer el registro de privacidad del panel"
   }

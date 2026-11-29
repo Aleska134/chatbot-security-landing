@@ -24,6 +24,20 @@ test("the main call to action opens the live demo", async ({ page }) => {
   await expect(demo).toHaveAttribute("href", APP);
 });
 
+test("the sample report opens as a PDF in the page's language", async ({ page, request }) => {
+  for (const [path, lang] of [["/en", "en"], ["/es", "es"]] as const) {
+    await page.goto(path);
+    const links = page.locator('a[href^="/reports/"]');
+    await expect(links.first()).toHaveAttribute("href", `/reports/sample-summary-${lang}.pdf`);
+    for (const href of await links.evaluateAll((els) => els.map((el) => el.getAttribute("href")))) {
+      const response = await request.get(href!);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("application/pdf");
+      expect(href).toContain(`-${lang}.pdf`);
+    }
+  }
+});
+
 test("the language switch keeps the page", async ({ page }) => {
   await page.goto("/en/privacy");
   await page.getByRole("link", { name: /Language/ }).click();
