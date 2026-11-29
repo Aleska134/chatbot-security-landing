@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
-// Sends "/" to /en or /es, following the visitor's browser language.
+// Sends "/" and any address without a language to the English page.
 export default createMiddleware(routing);
 
 export const config = {

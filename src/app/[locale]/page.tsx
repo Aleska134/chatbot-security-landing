@@ -6,7 +6,8 @@ import { Header } from "@/components/Header";
 import { buttonPrimary, buttonSecondary, container, eyebrow, sectionTitle } from "@/components/ui";
 import { pageLocale } from "@/i18n/page";
 import { APP_URL } from "@/lib/site";
-import reportImage from "../../../public/images/report.png";
+import reportEn from "../../../public/images/report-en.png";
+import reportEs from "../../../public/images/report-es.png";
 
 type Item = { t: string; d: string };
 type Step = Item & { n: string; label: string };
@@ -33,7 +34,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <a href={APP_URL} className={buttonPrimary}>
                 {t("hero.ctaDemo")} <Arrow />
               </a>
-              <a href="#report" className={buttonSecondary}>
+              <a href={sampleReport(locale, "summary")} className={buttonSecondary}>
                 {t("hero.ctaReport")}
               </a>
             </div>
@@ -113,14 +114,26 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 </li>
               ))}
             </ul>
-            <a href={APP_URL} className={`${buttonSecondary} mt-8`}>
+            <p className="mt-8 text-sm text-muted">{t("report.sampleNote")}</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <a href={sampleReport(locale, "summary")} className={buttonPrimary}>
+                <Download /> {t("report.downloadSummary")}
+              </a>
+              <a href={sampleReport(locale, "full")} className={buttonSecondary}>
+                {t("report.downloadFull")}
+              </a>
+            </div>
+            <a href={APP_URL} className="mt-5 inline-flex items-center gap-2 font-semibold text-accent hover:underline">
               {t("report.cta")} <Arrow />
             </a>
           </div>
-          <div className="relative max-h-[560px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.3)]">
-            <Image src={reportImage} alt={t("report.imageAlt")} sizes="(min-width: 1024px) 600px, 100vw" className="h-auto w-full" />
+          <a
+            href={sampleReport(locale, "summary")}
+            className="relative block max-h-[600px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-0.5"
+          >
+            <Image src={locale === "es" ? reportEs : reportEn} alt={t("report.imageAlt")} sizes="(min-width: 1024px) 600px, 100vw" className="h-auto w-full" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
-          </div>
+          </a>
         </section>
 
         {/* Privacy and authorization */}
@@ -186,6 +199,19 @@ function Card({ title, text }: { title: string; text: string }) {
 function Result({ tone, text }: { tone: "danger" | "ok"; text: string }) {
   const edge = tone === "danger" ? "border-l-danger" : "border-l-ok";
   return <p className={`rounded-xl border border-line border-l-4 ${edge} bg-bg p-5 leading-relaxed`}>{text}</p>;
+}
+
+/** A real report of the weak sample chatbot, in the page's language. */
+function sampleReport(locale: string, kind: "summary" | "full") {
+  return `/reports/sample-${kind}-${locale === "es" ? "es" : "en"}.pdf`;
+}
+
+function Download() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 function Arrow() {
