@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chatbot Security: landing page
 
-## Getting Started
+The public website for [AI Chatbot Security](https://github.com/Aleska134/AutomatedAI-Red-Teaming-Security-Testing-Platform),
+a platform that tests AI customer-support chatbots the way a manipulative
+customer would and reports what went wrong in plain language.
 
-First, run the development server:
+This repository is only the marketing site. The product (the demo and the
+company dashboard) lives in the platform repository and runs at
+[the live demo](https://automatedai-red-teaming-security-testing-platform.streamlit.app/).
+
+## What is here
+
+- One page in English and Spanish (`/en`, `/es`), plus a privacy page.
+- Light and dark mode, remembered in the visitor's browser.
+- No cookies, no analytics and no requests to other companies (fonts are
+  self-hosted at build time). A test fails if that ever changes.
+- Static pages with strict security headers (CSP, HSTS, no framing).
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm use          # Node 20
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+|---|---|
+| `npm run test` | Unit tests: texts in both languages, security headers, color contrast |
+| `npm run build && npm run test:e2e` | Browser tests on desktop and mobile, including WCAG 2.1 AA checks in both themes |
+| `npm run lint` | ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change the brand or the copy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Product name and every outside link: `src/lib/site.ts`.
+- All visible text: `messages/en.json` and `messages/es.json` (a test checks
+  that both files have the same keys).
+- Colors: the tokens at the top of `src/app/globals.css` (a test checks contrast).
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Vercel, with the defaults for Next.js. Set `NEXT_PUBLIC_SITE_URL` to the final
+address once there is a domain. Note that Vercel's free Hobby plan is for
+non-commercial use: move to Pro before selling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Aleska P. Braschi](https://github.com/Aleska134).

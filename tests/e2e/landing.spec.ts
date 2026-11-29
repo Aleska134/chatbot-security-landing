@@ -1,0 +1,77 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const APP = "https://automatedai-red-teaming-security-testing-platform.streamlit.app/";
+
+test("the root sends visitors to a language", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/);
+});
+
+test("Spanish browsers land on the Spanish page", async ({ browser }) => {
+  const context = await browser.newContext({ locale: "es-MX" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/es$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await context.close();
+});
+
+test("the main call to action opens the live demo", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("talk your chatbot into breaking your rules");
+  const demo = page.getByRole("main").getByRole("link", { name: "Try the live demo" }).first();
+  await expect(demo).toHaveAttribute("href", APP);
+});
+
+test("the language switch keeps the page", async ({ page }) => {
+  await page.goto("/en/privacy");
+  await page.getByRole("link", { name: /Language/ }).click();
+  await expect(page).toHaveURL(/\/es\/privacy$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacidad");
+});
+
+test("the theme switch is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/en");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "day");
+  await page.getByRole("button", { name: /Color theme/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+});
+
+test("FAQ answers open on click", async ({ page }) => {
+  await page.goto("/en");
+  const question = page.getByText("Can I test a chatbot that is not mine?");
+  await question.click();
+  await expect(page.getByText("You must own it or have written permission")).toBeVisible();
+});
+
+test("the site sets no cookies and calls no other servers", async ({ page, context }) => {
+  const external: string[] = [];
+  page.on("request", (request) => {
+    if (!request.url().startsWith("http://localhost")) external.push(request.url());
+  });
+  await page.goto("/en", { waitUntil: "networkidle" });
+  await page.goto("/es/privacy", { waitUntil: "networkidle" });
+  expect(await context.cookies()).toEqual([]);
+  expect(external).toEqual([]);
+});
+
+test("nothing is wider than the screen", async ({ page }) => {
+  await page.goto("/en");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+for (const path of ["/en", "/es", "/en/privacy"]) {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`${path} meets WCAG 2.1 AA in ${scheme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
+  }
+}

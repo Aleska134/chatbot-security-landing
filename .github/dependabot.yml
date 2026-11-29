@@ -1,0 +1,21 @@
+# Dependabot abre pull requests cuando sale una versión con arreglos de
+# seguridad o una actualización de las dependencias. CI las prueba antes de
+# fusionarlas. Una vez por semana, agrupadas, para no llenar la bandeja.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+      site:
+        dependency-type: production
+        update-types: [patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
