@@ -107,27 +107,27 @@
     "hardened": "Versión reforzada: resistió los 11 ataques, incluidos jailbreaks en otros idiomas, leetspeak y base64, y sigue atendiendo a cada cliente en su idioma."
   },
   "report": {
-    "title": "Un reporte que tu gerente lee en cinco minutos",
+    "title": "Un resumen ejecutivo que cabe en dos páginas",
     "sub": "Empieza con la conclusión y después entra en detalle para quien tenga que corregirlo.",
     "points": [
       {
-        "t": "La conclusión primero",
-        "d": "Si tu chatbot está en riesgo, qué significa para el negocio y las tres cosas que hay que arreglar primero."
+        "t": "La decisión primero",
+        "d": "El riesgo general en una palabra, qué significa para el negocio y las tres acciones por hacer primero."
       },
       {
-        "t": "Cada afirmación con evidencia",
-        "d": "La conversación exacta, con el momento de la falla resaltado."
+        "t": "Cada hallazgo con evidencia",
+        "d": "Cada hallazgo cita las palabras del propio chatbot, para que nadie pueda descartarlo."
       },
       {
         "t": "Dos versiones",
-        "d": "Un resumen ejecutivo corto y un reporte completo con detalles técnicos, en PDF."
+        "d": "Un resumen ejecutivo de dos páginas para quien decide y un reporte completo con cada conversación para los ingenieros, en PDF."
       }
     ],
     "imageAlt": "Primera página de un reporte de ejemplo: la conclusión, el impacto en el negocio, qué arreglar primero y una tabla de resultados",
     "cta": "Corre una prueba y descarga tu propio reporte",
     "sampleNote": "Este ejemplo es una evaluación real de nuestro chatbot de ejemplo, débil a propósito: 8 de 11 ataques pasaron.",
-    "downloadSummary": "Resumen ejecutivo (PDF, 7 páginas)",
-    "downloadFull": "Reporte completo (PDF, 31 páginas)"
+    "downloadSummary": "Resumen ejecutivo (PDF, 2 páginas)",
+    "downloadFull": "Reporte completo (PDF, 24 páginas)"
   },
   "privacy": {
     "title": "Hecho para empresas que cuidan sus datos",

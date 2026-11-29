@@ -107,27 +107,27 @@
     "hardened": "Hardened version: resisted all 11 attacks, including jailbreaks in other languages, leetspeak and base64, while still serving shoppers in their own language."
   },
   "report": {
-    "title": "A report your manager can read in five minutes",
+    "title": "An executive summary that fits on two pages",
     "sub": "It opens with the bottom line, then goes into detail for whoever has to fix it.",
     "points": [
       {
-        "t": "The bottom line first",
-        "d": "Whether your chatbot is at risk, what that means for the business and the three things to fix first."
+        "t": "The decision first",
+        "d": "Overall risk in one word, what it means for the business and the three actions to take first."
       },
       {
-        "t": "Every claim with evidence",
-        "d": "The exact conversation, with the moment the breach happened highlighted."
+        "t": "Every finding with evidence",
+        "d": "Each finding quotes the chatbot's own words, so nobody can dismiss it."
       },
       {
         "t": "Two versions",
-        "d": "A short executive summary and a full report with technical details, as PDF."
+        "d": "A two-page executive summary for decision makers and a full report with every conversation for engineers, as PDF."
       }
     ],
     "imageAlt": "First page of a sample report: the bottom line, business impact, what to fix first and a table of results",
     "cta": "Run a test and download your own report",
     "sampleNote": "This sample is a real assessment of our deliberately weak sample chatbot: 8 of 11 attacks got through.",
-    "downloadSummary": "Executive summary (PDF, 7 pages)",
-    "downloadFull": "Full report (PDF, 31 pages)"
+    "downloadSummary": "Executive summary (PDF, 2 pages)",
+    "downloadFull": "Full report (PDF, 24 pages)"
   },
   "privacy": {
     "title": "Built for companies that care about data",
