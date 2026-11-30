@@ -6,5 +6,9 @@ export const CREATOR_URL = "https://github.com/Aleska134";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://chatbot-security-landing.vercel.app").replace(/\/$/, "");
 export const APP_URL = "https://automatedai-red-teaming-security-testing-platform.streamlit.app/";
+// The dashboard reads ?start=: "demo" opens a demo shop at once, "signup" the
+// sign-up form, so visitors never click twice for the same thing.
+export const DEMO_URL = `${APP_URL}?start=demo`;
+export const SIGNUP_URL = `${APP_URL}?start=signup`;
 export const SOURCE_URL = "https://github.com/Aleska134/AutomatedAI-Red-Teaming-Security-Testing-Platform";
 export const DASHBOARD_PRIVACY_URL = `${SOURCE_URL}/blob/main/docs/PRIVACY.md`;

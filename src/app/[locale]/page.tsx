@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { buttonPrimary, buttonSecondary, container, eyebrow, sectionTitle } from "@/components/ui";
 import { pageLocale } from "@/i18n/page";
-import { APP_URL } from "@/lib/site";
+import { DEMO_URL, SIGNUP_URL } from "@/lib/site";
 import reportEn from "../../../public/images/report-en.png";
 import reportEs from "../../../public/images/report-es.png";
 
@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t("hero.sub")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={APP_URL} className={buttonPrimary}>
+              <a href={DEMO_URL} className={buttonPrimary}>
                 {t("hero.ctaDemo")} <Arrow />
               </a>
               <a href={sampleReport(locale, "summary")} className={buttonSecondary}>
@@ -123,7 +123,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 {t("report.downloadFull")}
               </a>
             </div>
-            <a href={APP_URL} className="mt-5 inline-flex items-center gap-2 font-semibold text-accent hover:underline">
+            <a href={DEMO_URL} className="mt-5 inline-flex items-center gap-2 font-semibold text-accent hover:underline">
               {t("report.cta")} <Arrow />
             </a>
           </div>
@@ -172,10 +172,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <h2 className={sectionTitle}>{t("cta.title")}</h2>
             <p className="mx-auto mt-3 max-w-xl text-lg text-muted">{t("cta.sub")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={APP_URL} className={buttonPrimary}>
+              <a href={DEMO_URL} className={buttonPrimary}>
                 {t("cta.demo")} <Arrow />
               </a>
-              <a href={APP_URL} className={buttonSecondary}>
+              <a href={SIGNUP_URL} className={buttonSecondary}>
                 {t("cta.signup")}
               </a>
             </div>
