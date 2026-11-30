@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { APP_URL, PRODUCT_NAME } from "@/lib/site";
+import { DEMO_URL, PRODUCT_NAME } from "@/lib/site";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Mark } from "./Mark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -37,7 +37,7 @@ export async function Header({ sections = true }: { sections?: boolean }) {
           <LanguageSwitch />
           <ThemeToggle />
           <a
-            href={APP_URL}
+            href={DEMO_URL}
             className="hidden h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex"
           >
             {t("demo")}
