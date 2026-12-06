@@ -31,13 +31,13 @@ test("the site never mentions prices or plans", async ({ page }) => {
   }
 });
 
-test("the main call to action opens the live demo", async ({ page }) => {
+test("the main call to action opens the demo", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("talk your chatbot into breaking your rules");
-  const demo = page.getByRole("main").getByRole("link", { name: "Try the live demo" }).first();
+  const demo = page.getByRole("main").getByRole("link", { name: "Try the demo" }).first();
   await expect(demo).toHaveAttribute("href", DEMO);
   // Every demo button opens a demo; the sign-up button opens the sign-up form.
-  for (const link of await page.getByRole("link", { name: /Try the live demo/ }).all()) {
+  for (const link of await page.getByRole("link", { name: /Try the demo/ }).all()) {
     await expect(link).toHaveAttribute("href", DEMO);
   }
   await expect(page.getByRole("link", { name: "Create a company account" })).toHaveAttribute("href", SIGNUP);

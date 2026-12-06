@@ -9,7 +9,7 @@
     "risks": "What we test",
     "report": "The report",
     "faq": "FAQ",
-    "demo": "Try the live demo",
+    "demo": "Try the demo",
     "theme": "Color theme",
     "day": "Light",
     "night": "Dark",
@@ -20,7 +20,7 @@
     "kicker": "For companies with an AI support chatbot",
     "title": "Find out whether customers can talk your chatbot into breaking your rules, before they do.",
     "sub": "We send an AI that behaves like a persistent, manipulative customer. It tries to get discounts you never approved, other customers' personal data and actions nobody authorized. You get a report in plain language: what went wrong, why it matters and what to fix first.",
-    "ctaDemo": "Try the live demo",
+    "ctaDemo": "Try the demo",
     "ctaReport": "See a sample report",
     "note": "No account needed. You get a private demo shop that is deleted after 24 hours."
   },
@@ -178,7 +178,7 @@
   "cta": {
     "title": "See it break a chatbot in about a minute",
     "sub": "Open the demo, run an attack against our deliberately weak sample chatbot and download the report.",
-    "demo": "Try the live demo",
+    "demo": "Try the demo",
     "signup": "Create a company account"
   },
   "footer": {
